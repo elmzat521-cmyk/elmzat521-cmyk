@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="https://example.org/relay">
+  <bpmn:process id="Change" name="Manual rescheduling" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Change requested">
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:manualTask id="Check" name="Desk checks the room calendar">
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="Available" name="Room free?">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="Release" name="Desk releases the old room">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Arrange" name="Desk tries to book the room, staff and kit">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="Secured" name="All secured?">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="Forward" name="Forward change to destination">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="Done" name="New time recorded">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Decline" name="Original kept">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="Recover" name="Desk tries to restore original booking">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="Uncertain" name="Recovery required">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Start" targetRef="Check" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Check" targetRef="Available" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Available" targetRef="Release" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Available" targetRef="Decline" name="No" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Release" targetRef="Arrange" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Arrange" targetRef="Secured" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Secured" targetRef="Forward" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Forward" targetRef="Done" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Secured" targetRef="Recover" name="No" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Recover" targetRef="Uncertain" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Change">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="67" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="20" y="64" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="157" y="85" width="136" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Available_di" bpmnElement="Available" isMarkerVisible="true">
+        <dc:Bounds x="345" y="100" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="305" y="57" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Release_di" bpmnElement="Release">
+        <dc:Bounds x="462" y="85" width="136" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Arrange_di" bpmnElement="Arrange">
+        <dc:Bounds x="652" y="85" width="136" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Secured_di" bpmnElement="Secured" isMarkerVisible="true">
+        <dc:Bounds x="855" y="100" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="57" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forward_di" bpmnElement="Forward">
+        <dc:Bounds x="972" y="85" width="136" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done">
+        <dc:Bounds x="1172" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1125" y="64" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decline_di" bpmnElement="Decline">
+        <dc:Bounds x="512" y="277" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="465" y="234" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Recover_di" bpmnElement="Recover">
+        <dc:Bounds x="972" y="255" width="136" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Uncertain_di" bpmnElement="Uncertain">
+        <dc:Bounds x="1172" y="277" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1125" y="234" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0">
+        <di:waypoint x="103" y="125" />
+        <di:waypoint x="157" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="293" y="125" />
+        <di:waypoint x="345" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="395" y="125" />
+        <di:waypoint x="462" y="125" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="400" y="103" width="44" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="370" y="150" />
+        <di:waypoint x="370" y="295" />
+        <di:waypoint x="512" y="295" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="375" y="173" width="44" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="598" y="125" />
+        <di:waypoint x="652" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="788" y="125" />
+        <di:waypoint x="855" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="905" y="125" />
+        <di:waypoint x="972" y="125" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="910" y="103" width="44" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1108" y="125" />
+        <di:waypoint x="1172" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="880" y="150" />
+        <di:waypoint x="880" y="295" />
+        <di:waypoint x="972" y="295" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="885" y="173" width="44" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1108" y="295" />
+        <di:waypoint x="1172" y="295" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

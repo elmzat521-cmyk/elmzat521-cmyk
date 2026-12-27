@@ -19,8 +19,10 @@ When a customer reports a long wait and names the branch, what should the recept
 
 The [interactive demo](./ai-workflow-automation/#try-the-desk) uses ten fictional cases. The Python version also supports local AI extraction with Ollama. Business rules control which replies staff can approve.
 
-## What I’m exploring next
+## [Relay · Business Systems Case Study](./business-systems-case-study/)
 
-When a booking changes, what information needs to reach the front desk, the stylist and the client?
+A recording studio is available, but someone else books the audio rig while the client is deciding. Can the client still keep the original session?
+
+I modelled a booking change across recording studios and training rooms, traced six requirements to acceptance tests and built a SQLite prototype. The [interactive demo](./business-systems-case-study/#try-the-failure-path) lets you trigger the conflict and inspect which booking survives.
 
 I’m open to graduate roles and internships in Melbourne across business analysis, automation and product operations.

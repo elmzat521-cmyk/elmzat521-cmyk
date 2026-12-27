@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appointment capacity | Parrati Merzat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#17332f;background:#f6f7f2;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:32px 5% 50px}
+header,nav,.controls,.key,.metric,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{font-size:13px;color:#44615a}
+header{border-bottom:1px solid #cbd7d0;padding-bottom:16px}
+header b,label,th{letter-spacing:1.3px;font-size:11px;text-transform:uppercase;font-weight:700}
+header b{color:#006653}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.045em;margin:30px 0 12px}
+h2{font-size:21px;letter-spacing:-.03em}
+p,small{color:#49625c}nav{margin:24px 0 20px;align-items:end}
+label{display:block;margin-bottom:6px}select,button{font:inherit;font-size:15px;font-weight:600;background:#fff;color:inherit;border:1px solid #b6c8c1;border-radius:6px;min-height:40px;padding:7px 12px;cursor:pointer}
+select:focus-visible,button:focus-visible{outline:3px solid #e9a451;outline-offset:3px}
+button[aria-pressed=true]{background:#103e36;color:white;border-color:#103e36}
+#length{display:flex;gap:6px}
+.hero{background:#113c35;color:white;padding:26px 30px 24px;border-radius:14px}
+.hero p,.hero small{color:#d4e6dc}
+.metric{gap:22px;align-items:flex-start;justify-content:start}
+.metric>div{flex:1;min-width:145px}
+.metric b{font-size:clamp(31px,4vw,46px);letter-spacing:-.04em;line-height:1.24;display:block}
+.metric>div:first-child b{color:#83e4bf}
+.track{display:flex;height:24px;border-radius:5px;overflow:hidden;background:#49645c;margin:22px 0 13px}
+.key{justify-content:start;gap:10px 23px;font-size:14px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+.used{background:#7de0bb}.short{background:#f7be73}.tail{background:#aeb9ec}
+section{margin:27px 0}
+section p{font-size:14px;margin:5px 0 13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:11px 10px;text-align:right;border-bottom:1px solid #d4ded7;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{color:#4e645e}
+.active{background:#dceee5;font-weight:600}
+.scroll{overflow:auto}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:#44615a}
+.legend i{background:#07745f;height:10px;width:16px}
+#slots{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.slot{border-top:1px solid #cbd7d0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:5px}
+.slot b{color:#09634e}.slot span{font-weight:600}.slot small{font-size:13px}
+footer{border-top:1px solid #cbd7d0;padding-top:18px}
+details{font-size:14px;color:#49625c;margin:24px 0}summary{cursor:pointer;font-weight:650;color:#17332f}
+details p{margin-top:10px}
+@media(max-width:690px){main{padding:18px 16px}.hero{padding:18px}.metric{gap:12px}.metric>div{min-width:110px}.controls{gap:8px}#slots{grid-template-columns:1fr}.key{display:grid;gap:5px}td,th{padding:9px 6px}header{gap:5px}.slot{font-size:14px}}
+</style>
+<main>
+<header><b>Retail operations analytics</b><span>Simulated schedules · 1–14 June 2026</span></header>
+<h1>Appointment capacity</h1>
+<p>How many more appointments could fit into the gaps between existing bookings?</p>
+<nav aria-label="Capacity filters">
+<div class="controls">
+<div><label for="site">Location</label><select id="site"><option value="">All sites</option></select></div>
+<div><label for="day">Date</label><select id="day"><option value="">All 14 days</option></select></div>
+</div>
+<div><label id="duration">Service length</label><div role="group" aria-labelledby="duration" id="length"></div></div>
+</nav>
+<div class="hero" aria-live="polite">
+<div class="metric">
+<div><small id="countLabel"></small><b id="count"></b></div>
+<div><small>Free minutes</small><b id="free"></b></div>
+<div><small>Usable share</small><b id="share"></b></div>
+</div>
+<p id="insight" style="margin-top:16px;font-size:15px"></p>
+<div class="track" id="bar"></div><div class="key" id="legend"></div>
+</div>
+<section><h2>Service length comparison</h2>
+<p>Each row uses the same schedule. Choose one scenario at a time. The counts cannot be added together.</p>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Slots</th><th>Usable min</th><th>Unused min</th><th>Share</th></tr></thead><tbody id="compare"></tbody></table></div>
+</section>
+<section><h2 id="example"></h2>
+<p id="explanation"></p><div id="slots"></div></section>
+<details><summary>Calculation and limits</summary>
+<p>Each provider has a separate shift. Confirmed bookings and breaks block time. Cancellations known before opening release it. For each free gap, divide by the service length and round down. Sum the whole slots across gaps.</p>
+<p>Usable share = whole slots × service length ÷ free minutes. Short gaps cannot fit one appointment. Leftover minutes remain after fitting whole appointments in longer gaps.</p>
+<p>All providers can deliver the selected service. Duration includes setup. The model ignores demand, shared equipment and customer preferences. These are theoretical openings in synthetic data.</p>
+</details>
+<footer><span>Paerhati Mierzhati · Melbourne</span><span>Offline report · Synthetic data only</span></footer>
+</main>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+const $ = id => document.getElementById(id)
+const {durations,rows} = JSON.parse($('data').textContent)
+const num = n => n.toLocaleString('en-AU')
+const pct = (n,d) => d ? (100*n/d).toFixed(1)+'%' : '—'
+const clock = m => [Math.floor(m/60),m%60].map(n=>String(n).padStart(2,'0')).join(':')
+const dateLabel = iso => new Date(iso+'T12:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})
+let duration = 45
+for (const k of ['site','day']) {
+  for (const v of new Set(rows.map(r=>r[k]))) $(k).add(new Option(k==='site'?'Site '+v:dateLabel(v),v))
+  $(k).onchange=render
+}
+for (const d of durations) {
+  const b=document.createElement('button')
+  b.textContent=d+' min'
+  b.onclick=()=>{duration=d;render()}
+  $('length').append(b)
+}
+function render(){
+  const selected=rows.filter(r=>['site','day'].every(k=>!$(k).value||r[k]===$(k).value))
+  const gaps=selected.flatMap(r=>r.gaps.map(([a,b,...counts])=>({r,a,b,counts})))
+  const free=gaps.reduce((s,g)=>s+g.b-g.a,0)
+  const scenarios=durations.map((d,i)=>{
+    const count=gaps.reduce((s,g)=>s+g.counts[i],0)
+    const short=gaps.reduce((s,g)=>s+(g.b-g.a<d?g.b-g.a:0),0)
+    $('length').children[i].setAttribute('aria-pressed',String(d===duration))
+    return {d,count,used:count*d,short,tail:free-count*d-short}
+  })
+  const {count,used,short,tail}=scenarios.find(s=>s.d===duration)
+  const pooled=selected.reduce((s,r)=>s+Math.floor(r.gaps.reduce((t,[a,b])=>t+b-a,0)/duration),0)
+  $('insight').textContent=pooled===count?'Each shift’s free time can accommodate the same number of slots even after splitting it into gaps.':
+    'Adding up free minutes within each shift suggests '+num(pooled)+' slots. That overstates capacity by '+num(pooled-count)+' because each appointment needs one continuous gap.'
+  $('countLabel').textContent='Possible '+duration+'-min slots'
+  $('count').textContent=num(count)
+  $('free').textContent=num(free)
+  $('share').textContent=pct(used,free)
+  const segments=[['used','Usable',used],['short','Short gaps',short],['tail','Leftover',tail]]
+  $('bar').innerHTML=segments.map(([k,t,n])=>'<div class="'+k+'" style="flex:'+n+'"></div>').join('')
+  $('legend').innerHTML=segments.map(([k,t,n])=>'<span><i class="'+k+'"></i>'+t+' · '+num(n)+' min</span>').join('')
+  $('compare').innerHTML=scenarios.map(s=>'<tr class="'+(s.d===duration?'active':'')+'">'+
+    [s.d+' min',num(s.count),num(s.used),num(free-s.used),pct(s.used,free)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+  const slots=[]
+  for(const {r,a,b} of gaps){
+    for(let m=a;m+duration<=b;m+=duration)slots.push({r,m})
+  }
+  slots.sort((a,b)=>a.r.day.localeCompare(b.r.day)||a.m-b.m||a.r.provider.localeCompare(b.r.provider))
+  $('example').textContent='First available '+duration+'-minute slots'
+  $('explanation').textContent=slots.length?'Showing '+Math.min(slots.length,6)+' of '+num(slots.length)+' possible starts when filling each gap from the beginning. Provider IDs begin with the site letter.':'No continuous gap fits this service. Try a shorter duration or a different date.'
+  $('slots').replaceChildren()
+  for(const {r,m} of slots.slice(0,6)){
+    const el=document.createElement('div')
+    el.className='slot'
+    for(const [tag,label] of [['small',dateLabel(r.day)],['span',clock(m)+' – '+clock(m+duration)],['b',r.provider]]){
+      const item=document.createElement(tag)
+      item.textContent=label
+      el.append(item)
+    }
+    $('slots').append(el)
+  }
+}
+render()
+</script>
+</html>

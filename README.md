@@ -7,14 +7,15 @@ I go by Parrati. I supervise operations across several Melbourne hair salons whi
 
 Managing rosters and bookings has taught me how much a single number can hide. A stylist with three separate 20-minute gaps has an hour free, but nowhere to fit a 45-minute appointment.
 
-## What I’m exploring
+## [Retail Operations Analytics](./retail-operations-analytics/)
 
-| Area | Question I want to answer |
-| --- | --- |
-| Retail operations analytics | How much unbooked time is actually usable once we account for service duration and staff availability? |
-| AI workflow automation | Can an assistant flag missing details in a customer complaint and draft a reply for staff to review? |
-| Business systems | When a booking changes, what information needs to reach the front desk, the stylist and the client? |
+I built a Python and SQLite model to check which appointments fit in a roster. Across 168 synthetic shifts, adding up free minutes within each shift suggested 743 extra 45-minute appointments. Checking continuous gaps brought that down to **461**.
 
-I’m starting with appointment capacity. I’ll use synthetic bookings and rosters so anyone can reproduce the analysis without access to customer or staff records.
+The [case study](./retail-operations-analytics/#how-many-appointments-actually-fit) includes an offline report, a reproducible schedule and tests against a minute-by-minute calendar.
+
+## Questions I’m exploring next
+
+- **AI workflow automation** · Can an assistant flag missing details in a customer complaint and draft a reply for staff to review?
+- **Business systems** · When a booking changes, what information needs to reach the front desk, the stylist and the client?
 
 I’m open to graduate roles and internships in Melbourne across business analysis, automation and product operations.

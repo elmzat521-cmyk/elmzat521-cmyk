@@ -13,9 +13,14 @@ I built a Python and SQLite model to check which appointments fit in a roster. A
 
 The [case study](./retail-operations-analytics/#how-many-appointments-actually-fit) includes an offline report, a reproducible schedule and tests against a minute-by-minute calendar.
 
-## Questions I’m exploring next
+## [AI Workflow Automation](./ai-workflow-automation/)
 
-- **AI workflow automation** · Can an assistant flag missing details in a customer complaint and draft a reply for staff to review?
-- **Business systems** · When a booking changes, what information needs to reach the front desk, the stylist and the client?
+When a customer reports a long wait and names the branch, what should the receptionist ask next? I built a complaint review desk that asks for the missing visit date. If the same message requests a refund, it holds the reply for a manager.
+
+The [interactive demo](./ai-workflow-automation/#try-the-desk) uses ten fictional cases. The Python version also supports local AI extraction with Ollama. Business rules control which replies staff can approve.
+
+## What I’m exploring next
+
+When a booking changes, what information needs to reach the front desk, the stylist and the client?
 
 I’m open to graduate roles and internships in Melbourne across business analysis, automation and product operations.

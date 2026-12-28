@@ -1,28 +1,37 @@
-# Paerhati Mierzhati
+# Paerhati Mierzhati · Parrati
 
-**Business Analysis · AI Automation · Product Operations**  
+**Business Systems · Applied AI · Product Innovation**  
 Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/parrati-merzat/)
 
-I go by Parrati. I supervise operations across several Melbourne hair salons while completing a Master of Business Information Systems at RMIT University. My background is in building engineering and business.
+I'm completing a Master of Business Information Systems at RMIT University, with a background in engineering studies, finance and multi-site business operations. I turn real-world observations into testable requirements, practical tools and AI-assisted prototypes.
 
-Managing rosters and bookings has taught me how much a single number can hide. A stylist with three separate 20-minute gaps has an hour free, but nowhere to fit a 45-minute appointment.
+## Selected projects
 
-## [Retail Operations Analytics](https://github.com/elmzat521-cmyk/retail-operations-analytics/)
+### [AI Workflow Automation](https://github.com/elmzat521-cmyk/ai-workflow-automation)
+**AI-assisted triage · Business rules · Human review**
 
-I built a Python and SQLite model to check which appointments fit in a roster. Across 168 synthetic shifts, adding up free minutes within each shift suggested 743 extra 45-minute appointments. Checking continuous gaps brought that down to **461**.
+A complaint review desk extracts evidence, identifies missing information and applies a deterministic review policy. It can use a local LLM through Ollama, but risk flags and approval decisions remain under human control. No messages are sent.
 
-The [case study](https://github.com/elmzat521-cmyk/retail-operations-analytics/#how-many-appointments-actually-fit) includes an offline report, a reproducible schedule and tests against a minute-by-minute calendar.
+[Try the offline demo](https://github.com/elmzat521-cmyk/ai-workflow-automation#try-the-desk) · 12 automated tests · 10 authored fictional cases
 
-## [AI Workflow Automation](https://github.com/elmzat521-cmyk/ai-workflow-automation/)
+### [Relay — Business Systems Case Study](https://github.com/elmzat521-cmyk/business-systems-case-study)
+**Requirements · BPMN · SQLite · Acceptance testing**
 
-When a customer reports a long wait and names the branch, what should the receptionist ask next? I built a complaint review desk that asks for the missing visit date. If the same message requests a refund, it holds the reply for a manager.
+A venue booking change can fail because someone else reserves the equipment while the client is deciding. Relay preserves the original booking until a replacement and its handover can be committed together. Six requirements are traced to acceptance scenarios.
 
-The [interactive demo](https://github.com/elmzat521-cmyk/ai-workflow-automation/#try-the-desk) uses ten fictional cases. The Python version also supports local AI extraction with Ollama. Business rules control which replies staff can approve.
+[Explore the failure path](https://github.com/elmzat521-cmyk/business-systems-case-study#try-the-failure-path) · 10 automated tests · 42 simulated offers
 
-## [Relay · Business Systems Case Study](https://github.com/elmzat521-cmyk/business-systems-case-study/)
+### [Retail Operations Analytics](https://github.com/elmzat521-cmyk/retail-operations-analytics)
+**Python · SQLite · Decision support**
 
-A recording studio is available, but someone else books the audio rig while the client is deciding. Can the client still keep the original session?
+An hour of fragmented availability is not necessarily enough for a 45-minute appointment. Across 168 synthetic shifts, pooled time suggested 743 extra appointments, while continuous gaps supported 461. The reproducible report includes an auditable gap ledger.
 
-I modelled a booking change across recording studios and training rooms, traced six requirements to acceptance tests and built a SQLite prototype. The [interactive demo](https://github.com/elmzat521-cmyk/business-systems-case-study/#try-the-failure-path) lets you trigger the conflict and inspect which booking survives.
+[Explore the analysis](https://github.com/elmzat521-cmyk/retail-operations-analytics#run-locally) · 7 automated tests · Offline report
 
-I’m open to graduate roles and internships in Melbourne across business analysis, automation and product operations.
+## What I'm exploring
+
+Applied AI and agents, business systems, FinTech, digital products and tools that make everyday work easier. I want to validate a real problem before building a solution, then document the evidence and trade-offs.
+
+These are AI-assisted portfolio prototypes built with fictional or synthetic data, not production deployments. Each project has its own source, reproducible checks and documented limitations.
+
+I'm open to graduate roles, internships and early-career opportunities in Melbourne across business analysis, AI automation, product operations and technology.

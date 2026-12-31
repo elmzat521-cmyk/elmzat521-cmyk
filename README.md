@@ -5,6 +5,13 @@ Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/parrati-merzat/)
 
 I'm completing a Master of Business Information Systems at RMIT University, with a background in engineering studies, finance and multi-site business operations. I turn real-world observations into testable requirements, practical tools and AI-assisted prototypes.
 
+## Published product
+
+### [Customer Reply Desk 1.0.0](https://www.agensi.io/skills/customer-reply-desk) · [Agensi creator profile](https://www.agensi.io/creators/parrati-merzat)
+**AI agent skill · Product delivery · Human-in-the-loop customer operations**
+
+Published a free, text-only AI skill that drafts customer replies, offers pre-approved service adjustments and prepares multilingual manager briefs for sensitive decisions. The release went through synthetic scenario testing, packaging and marketplace review, and passed Agensi's security scan. It does not send messages, change bookings or handle payments.
+
 ## Selected projects
 
 ### [AI Workflow Automation](https://github.com/elmzat521-cmyk/ai-workflow-automation)
@@ -34,4 +41,4 @@ Applied AI and agents, business systems, FinTech, digital products and tools tha
 
 These are AI-assisted portfolio prototypes built with fictional or synthetic data, not production deployments. Each project has its own source, reproducible checks and documented limitations.
 
-I'm open to graduate roles, internships and early-career opportunities in Melbourne across business analysis, AI automation, product operations and technology.
+I'm open to internships and relevant part-time roles while completing my degree, and graduate or full-time opportunities after graduation in Melbourne across business analysis, AI automation, product operations and technology.
